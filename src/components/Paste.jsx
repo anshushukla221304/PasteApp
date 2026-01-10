@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import { Calendar, Copy, Eye, PencilLine, Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { useSelector, useDispatch } from "react-redux";
@@ -6,6 +7,7 @@ import { removeFromPastes } from "../redux/pasteSlice";
 import { FormatDate } from "../utlis/formatDate";
 
 const Paste = () => {
+  const navigate = useNavigate();
   const pastes = useSelector((state) => state.paste.pastes);
   const dispatch = useDispatch();
   const [searchTerm, setSearchTerm] = useState(""); // State to hold the search term
@@ -77,14 +79,16 @@ const Paste = () => {
                         />
                       </button>
 
-                      <button className="p-2 rounded-[0.2rem] bg-white border border-[#c7c7c7]  hover:bg-transparent group hover:border-orange-500">
-                        <a href={`/pastes/${paste?._id}`} target="_blank">
-                          <Eye
-                            className="text-black group-hover:text-orange-500"
-                            size={20}
-                          />
-                        </a>
-                      </button>
+                      <button
+                      className="p-2 rounded-[0.2rem] bg-white border border-[#c7c7c7] hover:bg-transparent group hover:border-orange-500"
+                      onClick={() => navigate(`/pastes/${paste?._id}`)}
+>
+                      <Eye
+                       className="text-black group-hover:text-orange-500"
+                       size={20}
+                       />
+                        </button>
+
                       <button
                         className="p-2 rounded-[0.2rem] bg-white border border-[#c7c7c7]  hover:bg-transparent group hover:border-green-500"
                         onClick={() => {

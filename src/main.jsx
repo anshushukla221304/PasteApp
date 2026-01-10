@@ -11,10 +11,8 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Provider store={store}>
       <HashRouter>
-        <div className="min-h-screen w-screen overflow-hidden">
-          <App />
-          <Toaster position="top-right" />
-        </div>
+        <App />
+        <Toaster position="top-right" />
       </HashRouter>
     </Provider>
   </StrictMode>

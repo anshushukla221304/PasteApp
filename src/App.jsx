@@ -1,42 +1,21 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom"
-import Home from "./components/Home"
-import Paste from "./components/Paste"
-import ViewPaste from "./components/ViewPaste"
-import Navbar from "./components/Navbar"
-
-
-const router = createBrowserRouter(
-  [
-    {
-      path:"/",
-      element:
-      <div className="w-full h-full flex flex-col">
-        <Navbar/>
-        <Home/>
-      </div>
-    },
-    {
-      path:"/pastes",
-      element: <div className="w-full h-full flex flex-col">
-      <Navbar/>
-      <Paste/>
-    </div>
-    },
-    {
-      path:"/pastes/:id",
-      element: <div className="w-full h-full flex flex-col">
-      <Navbar/>
-      <ViewPaste/>
-    </div>,
-    }
-  ]
-)
+import { Routes, Route } from "react-router-dom";
+import Home from "./components/Home";
+import Paste from "./components/Paste";
+import ViewPaste from "./components/ViewPaste";
+import Navbar from "./components/Navbar";
 
 function App() {
-
   return (
-    <RouterProvider router={router}/>
-  )
+    <div className="w-full h-full flex flex-col">
+      <Navbar />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/pastes" element={<Paste />} />
+        <Route path="/pastes/:id" element={<ViewPaste />} />
+      </Routes>
+    </div>
+  );
 }
 
-export default App
+export default App;
